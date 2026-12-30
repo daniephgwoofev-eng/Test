@@ -1,0 +1,14 @@
+{
+  "name": "travel-recap-render",
+  "private": true,
+  "type": "module",
+  "description": "Render recap-video/index.html to travel_recap.mp4 with Playwright (+ FFmpeg)",
+  "scripts": {
+    "render": "node render.mjs",
+    "render:60": "node render.mjs --fps 60",
+    "render:webcodecs": "node render.mjs --encoder webcodecs"
+  },
+  "dependencies": {
+    "playwright": "^1.49.0"
+  }
+}
