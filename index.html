@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>3D Travel Recap Globe</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="globe"></div>
+
+    <aside id="panel">
+      <header>
+        <h1>🌏 Travel Recap</h1>
+        <select id="yearFilter" aria-label="กรองตามปี">
+          <option value="all">ทุกปี</option>
+        </select>
+      </header>
+
+      <section id="stats" class="stats"></section>
+
+      <div class="actions">
+        <button id="playBtn" class="primary">▶ เล่น Recap</button>
+        <button id="addBtn">＋ เพิ่มจุดหมาย</button>
+        <button id="recordBtn" title="อัด Recap เป็นวิดีโอ 1920×1080 แล้วดาวน์โหลด">🎬 บันทึกวิดีโอ</button>
+      </div>
+
+      <ol id="timeline" class="timeline"></ol>
+
+      <details class="data-tools">
+        <summary>จัดการข้อมูล</summary>
+        <div class="actions">
+          <button id="exportBtn">ส่งออก JSON</button>
+          <label class="button">นำเข้า JSON<input id="importInput" type="file" accept="application/json" hidden /></label>
+          <button id="resetBtn" class="danger">ใช้เส้นทางเริ่มต้น</button>
+        </div>
+      </details>
+    </aside>
+
+    <div id="card" class="card hidden" role="status" aria-live="polite"></div>
+
+    <dialog id="tripDialog">
+      <form id="tripForm" method="dialog">
+        <h2>เพิ่มจุดหมายต่อจากจุดล่าสุด</h2>
+        <label>เมือง <input name="city" required /></label>
+        <label>ประเทศ <input name="country" required /></label>
+        <div class="row">
+          <label>Latitude <input name="lat" type="number" step="any" min="-90" max="90" required /></label>
+          <label>Longitude <input name="lng" type="number" step="any" min="-180" max="180" required /></label>
+        </div>
+        <button type="button" id="pickBtn">📍 เลือกพิกัดจากลูกโลก</button>
+        <label>เดินทางมาด้วย <select name="mode" id="modeSelect"></select></label>
+        <label>วันที่ (ไม่บังคับ) <input name="date" type="date" /></label>
+        <label>บันทึก <textarea name="note" rows="2"></textarea></label>
+        <p id="formError" class="error"></p>
+        <div class="actions">
+          <button type="button" id="cancelBtn">ยกเลิก</button>
+          <button type="submit" class="primary">บันทึก</button>
+        </div>
+      </form>
+    </dialog>
+
+    <div id="recBadge" class="rec-badge">● กำลังบันทึกวิดีโอ… อย่าสลับแท็บ</div>
+
+    <div id="loadError" class="load-error hidden">
+      โหลดไลบรารี 3D ไม่สำเร็จ กรุณาตรวจสอบการเชื่อมต่ออินเทอร์เน็ต (ใช้ globe.gl จาก CDN)
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/globe.gl@2/dist/globe.gl.min.js"></script>
+    <script src="js/stats.js"></script>
+    <script src="js/sample-trips.js"></script>
+    <script src="js/recorder.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>
